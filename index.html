@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PHY321 · Quiz de mécanique quantique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--surf:#fff;--ink:#17202e;--mut:#5b6575;--line:#dcd8cd;--acc:#1f3a5f;--onacc:#fff;--acc2:#a3472f;--ok:#2d6a4f;--okbg:#e6f1ea;--bad:#a4332a;--badbg:#f6e6e3;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:"Source Serif 4",Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111722;--surf:#1a2232;--ink:#e8ebf1;--mut:#9aa5b8;--line:#2b3548;--acc:#8fb4e8;--onacc:#0f1724;--acc2:#e09a7e;--ok:#6fcf9f;--okbg:#17302a;--bad:#f08a80;--badbg:#38201f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111722;--surf:#1a2232;--ink:#e8ebf1;--mut:#9aa5b8;--line:#2b3548;--acc:#8fb4e8;--onacc:#0f1724;--acc2:#e09a7e;--ok:#6fcf9f;--okbg:#17302a;--bad:#f08a80;--badbg:#38201f;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);min-height:100vh;display:flex;flex-direction:column}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.mark{width:34px;height:34px;border-radius:8px;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font:600 15px var(--serif)}
+.brand{font-weight:600;letter-spacing:.01em}.brand small{display:block;font-weight:400;color:var(--mut);font-size:12px;line-height:1.2}
+main{flex:1;padding:40px 0 56px}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.2;margin:0}
+h1{font-size:clamp(28px,6vw,40px);letter-spacing:-.01em}
+.lead{color:var(--mut);margin:14px 0 32px;max-width:56ch}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2);font-weight:600;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.card:focus-visible,.opt:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.card b{font:600 19px var(--serif)}.card span{color:var(--mut);font-size:14px}
+.card em{font-style:normal;font-size:12px;color:var(--mut);margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin:10px 0 28px}
+.tag{color:var(--acc2);font-weight:600}
+.q{font:600 clamp(19px,4vw,23px)/1.4 var(--serif);margin-bottom:22px}
+.opts{display:grid;gap:10px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:flex-start;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px 16px;transition:border-color .15s}
+.opt:hover:not([disabled]){border-color:var(--acc)}
+.opt .l{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--mut)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.ok .l{background:var(--ok);border-color:var(--ok);color:var(--surf)}
+.opt.ko{background:var(--badbg);border-color:var(--bad)}.opt.ko .l{background:var(--bad);border-color:var(--bad);color:var(--surf)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:20px;padding:16px 18px;border-left:3px solid var(--acc);background:var(--surf);border-radius:0 10px 10px 0;font-size:15px}
+.fb b{display:block;margin-bottom:4px}.fb.ok b{color:var(--ok)}.fb.ko b{color:var(--bad)}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-block;background:var(--acc);color:var(--onacc);font-weight:600;padding:12px 22px;border-radius:8px;margin-top:20px}
+.btn.alt{background:none;color:var(--ink);border:1px solid var(--line);margin-left:10px}
+.score{font:600 64px/1 var(--serif);margin:8px 0}.score small{font-size:22px;color:var(--mut)}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;margin:14px 0;font-size:14px}.row .bar{grid-column:1/-1}
+.miss{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0;font-size:15px}
+.miss p{margin:0 0 8px}.miss small{color:var(--mut)}
+h2{font-size:22px;margin:36px 0 6px}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:var(--mut)}
+footer p{margin:0 0 4px}footer strong{color:var(--ink)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="mark">ψ</div><div class="brand">PHY321 · Quiz<small>Mécanique quantique</small></div></div></header>
+<main><div class="wrap">
+
+<section id="home">
+<div class="eyebrow">Auto-évaluation</div>
+<h1>Testez votre maîtrise de la mécanique quantique</h1>
+<p class="lead">Des questions issues du cours, avec correction détaillée après chaque réponse. Choisissez un chapitre ou lancez une révision complète.</p>
+<div class="grid" id="cards"></div>
+</section>
+
+<section id="quiz" hidden>
+<div class="bar"><i id="pb"></i></div>
+<div class="meta"><span id="cnt"></span><span class="tag" id="th"></span></div>
+<div class="q" id="qt"></div>
+<div class="opts" id="opts"></div>
+<div id="fb"></div>
+<button class="btn" id="next" hidden></button>
+</section>
+
+<section id="res" hidden>
+<div class="eyebrow" id="rset"></div>
+<div class="score" id="rs"></div>
+<h2 id="rl"></h2>
+<p class="lead" id="rm" style="margin-bottom:8px"></p>
+<div id="rb"></div>
+<div id="rmiss"></div>
+<button class="btn" id="again">Recommencer</button><button class="btn alt" id="home2">Accueil</button>
+</section>
+
+</div></main>
+<footer><div class="wrap">
+<p><strong>© 2026 Aloys William.</strong> Tous droits réservés.</p>
+<p>Contenu pédagogique adapté du cours PHY321, Département de Physique, Université de Yaoundé I (S.G. Nana Engo, J.-P. Tchapet Njafa, C. Tchodimou).</p>
+</div></footer>
+
+<script>
+var CH={1:"Ch. 1 · États quantiques",2:"Ch. 2 · Mesure & opérateurs",3:"Ch. 3 · Dynamique quantique"};
+var Q=[
+[1,"Débat Solvay","Au Congrès Solvay de 1927, quelle position défendait Einstein face à Bohr ?",["La réalité fondamentale est probabiliste et dépend de la mesure","Chaque particule possède des propriétés définies, même cachées : le hasard ne peut être fondamental","La lumière n’est qu’une onde","La mesure ne perturbe jamais le système"],1,"Einstein (« Dieu ne joue pas aux dés ») défendait des propriétés préexistantes ; Bohr soutenait une réalité probabiliste dépendant de la mesure. Les expériences du chapitre (Mach-Zehnder) réfutent l’hypothèse d’instructions cachées prédéterminées."],
+[1,"Tonomura","Dans l’expérience de Tonomura (1989, électron par électron), comment le motif d’interférence apparaît-il ?",["Chaque électron se divise en deux et dessine une frange","Par impacts ponctuels dont la statistique accumulée suit P(x) = |ψ<sub>1</sub>(x) + ψ<sub>2</sub>(x)|²","Seules deux taches apparaissent, une par fente","Les électrons s’annihilent deux à deux"],1,"Chaque quanton arrive comme un impact discret, mais la statistique cumulée obéit à la somme des amplitudes : le quanton interfère avec lui-même."],
+[1,"Mach-Zehnder","Montage MZ1 (une lame 50/50) : les détecteurs R et T ne cliquent jamais ensemble. Que conclut-on ?",["Le photon est indivisible : il ne se coupe pas en deux","Le photon se divise en deux demi-photons","Les détecteurs sont défectueux","Le photon est une onde pure"],0,"R ∩ T = ∅ : sans recombinaison, le comportement est purement corpusculaire et le photon est indivisible."],
+[1,"Mach-Zehnder","MZ2 (4 chemins RR, RT, TR, TT) : quelle répartition observe-t-on, et que conclut-on ?",["50 % RR et 50 % TT : consigne interne fixe","25 % sur chaque sortie : pas d’instruction cachée prédéterminée","100 % TT","0 % sur RT et TR"],1,"Un photon portant une consigne fixe (toujours R ou toujours T) donnerait 50 % RR et 50 % TT. Les 25 % observés réfutent le déterminisme classique : le hasard est intrinsèque."],
+[1,"Mach-Zehnder","Dans un Mach-Zehnder équilibré (MZ3), quelle proportion de photons arrive sur Dét. 1 et Dét. 2 ?",["50 % / 50 %","100 % / 0 %","0 % / 100 %","25 % / 75 %"],1,"A<sub>RT</sub> = A<sub>TR</sub> = −1/2, donc A<sub>sup</sub> = −1 et P = |−1|² = 1 : interférence constructive en Dét. 1, destructive en Dét. 2."],
+[1,"Détecteur espion","On place un détecteur non destructif sur la voie supérieure d’un Mach-Zehnder équilibré. Que deviennent les probabilités en D1 et D2 ?",["50 % / 50 %","100 % / 0 %","0 % / 100 %","Écran noir"],0,"Rendre le chemin discernable détruit la cohérence de phase : les probabilités s’additionnent (|c<sub>A</sub>|² + |c<sub>B</sub>|²) au lieu des amplitudes, sans qu’aucun photon soit absorbé."],
+[1,"Règles d’or","Pour deux chemins indiscernables menant au même résultat, comment obtient-on la probabilité ?",["P = P<sub>1</sub> + P<sub>2</sub>","P = |A<sub>1</sub> + A<sub>2</sub>|²","P = |A<sub>1</sub>|² · |A<sub>2</sub>|²","P = |A<sub>1</sub> · A<sub>2</sub>|"],1,"Règle 1 : on somme les amplitudes des chemins indiscernables ; règle 3 : Born, P = |A<sub>tot</sub>|². (Règle 2 : les étapes successives d’un même chemin se multiplient.)"],
+[1,"Phaseurs","Deux chemins de même module r arrivent avec un écart de phase Δθ = π. Quelle est la probabilité ?",["0","r²","2r²","4r²"],0,"Phaseurs opposés : A<sub>tot</sub> = 0 et P = 0 (interférence destructive). Pour Δθ = 0, A<sub>tot</sub> = 2r et P = 4r²."],
+[1,"Déphaseur MZ4","Dans MZ4, P<sub>1</sub> = cos²(φ/2). Pour quel déphasage P<sub>1</sub> = 1/2 (point de quadrature, sensibilité maximale) ?",["φ = 0","φ = π/2","φ = π","φ = 2π"],1,"|dP<sub>1</sub>/dφ| = ½|sin φ| est maximal (1/2) en φ = π/2 : c’est le régime de travail des gravimètres et gyromètres à interférométrie."],
+[1,"Qubit","Que dit la borne de Holevo sur un qubit |ψ⟩ = α|0⟩ + β|1⟩ ?",["Une mesure en extrait au plus 1 bit classique","Une mesure en extrait 2 bits","Une mesure révèle α et β exactement","Un qubit ne contient aucune information"],0,"Bien que (α, β) ∈ ℂ² forme un continuum, une mesure projective ne livre qu’au maximum 1 bit classique d’information accessible."],
+[1,"Sphère de Bloch","Sur la sphère de Bloch, où se situent les superpositions « 50/50 » comme (|0⟩ + |1⟩)/√2 ?",["Au pôle Nord","Au pôle Sud","Sur l’équateur","Au centre de la sphère"],2,"Pôle Nord = |0⟩, pôle Sud = |1⟩, équateur = superpositions équilibrées ; la phase relative φ fait tourner l’état le long de l’équateur. Les portes sont des rotations."],
+[1,"Décohérence","Pourquoi n’observe-t-on jamais de chat de Schrödinger à la fois mort et vivant ?",["La conscience du chat effondre l’état","La décohérence transforme presque instantanément la superposition en mélange statistique","La mécanique quantique ne s’applique pas aux animaux","Personne n’ouvre la boîte assez vite"],1,"Environ 10²⁰ chocs par seconde avec l’air et les photons intriquent l’objet avec son environnement (τ<sub>déc</sub> ~ 10⁻²⁰ s). D’où les cryostats à 15 mK pour protéger les processeurs quantiques."],
+[1,"Hilbert","Que vaut la relation de fermeture sur H<sub>2</sub> ?",["|0⟩⟨0| + |1⟩⟨1| = I","⟨0|1⟩ = 1","|0⟩⟨1| + |1⟩⟨0| = I","|0⟩⟨0| − |1⟩⟨1| = I"],0,"La somme des projecteurs sur une base orthonormée vaut l’identité, ce qui permet |ψ⟩ = |0⟩⟨0|ψ⟩ + |1⟩⟨1|ψ⟩."],
+[1,"Notation de Dirac","Que représente le bra-ket ⟨φ|ψ⟩ ?",["Un vecteur colonne","L’amplitude de probabilité (complexe) de mesurer |ψ⟩ dans l’état |φ⟩","Directement la probabilité, toujours réelle","Un opérateur"],1,"⟨φ|ψ⟩ est un nombre complexe ; la probabilité correspondante est |⟨φ|ψ⟩|² (règle de Born)."],
+[2,"Stern-Gerlach","Dans l’expérience de Stern-Gerlach (1922), qu’observe-t-on sur l’écran ?",["Un étalement continu du faisceau","Deux taches nettes, S<sub>z</sub> = ±ħ/2","Une seule tache centrale","Trois taches équidistantes"],1,"La physique classique prédisait un étalement continu. Deux taches discrètes montrent que la mesure ne livre que des valeurs propres de l’opérateur."],
+[2,"Mesure","Quels résultats peut donner la mesure d’une grandeur physique A ?",["N’importe quelle valeur réelle","Uniquement les valeurs propres de l’opérateur A","Uniquement la valeur moyenne ⟨A⟩","Uniquement des valeurs entières"],1,"Premier principe de la mesure : les seules « réponses autorisées par la nature » sont les valeurs propres de l’opérateur hermitien associé."],
+[2,"Cascade SG","Cascade SG<sub>z</sub> → SG<sub>x</sub> → SG<sub>z</sub> : on garde |+z⟩, puis |+x⟩. Quelle fraction des atomes sortant du 2<sup>e</sup> étage donne S<sub>z</sub> = −ħ/2 au 3<sup>e</sup> ?",["0 %","25 %","50 %","100 %"],2,"|+x⟩ = (|+z⟩ + |−z⟩)/√2. La mesure de S<sub>x</sub> a effacé la mémoire de S<sub>z</sub> : |⟨−z|+x⟩|² = 1/2."],
+[2,"Cascade SG","Deux appareils SG<sub>z</sub> successifs ; on ne garde que |+z⟩ après le premier. Quelle proportion sort par « + » du second ?",["25 %","50 %","75 %","100 %"],3,"Un état propre redonne toujours la même valeur propre : le projecteur est idempotent (P̂² = P̂), la mesure est reproductible."],
+[2,"Incompatibilité","Pourquoi ne peut-on pas mesurer simultanément S<sub>x</sub> et S<sub>z</sub> avec une précision arbitraire ?",["Les capteurs actuels sont trop bruités","Leur commutateur est non nul : pas de base propre commune","Il faut orienter l’aimant à 45°","Le spin n’a pas de composante selon x"],1,"[S<sub>x</sub>, S<sub>z</sub>] = −iħS<sub>y</sub> ≠ 0. Ce n’est pas une imperfection d’appareil mais une propriété de la nature."],
+[2,"Opérateurs","Laquelle de ces propriétés des matrices de Pauli est FAUSSE ?",["Elles sont hermitiennes","Leurs valeurs propres valent ±1","Leur carré est égal à l’identité","Leurs valeurs propres sont complexes"],3,"Hermitiennes ⇒ valeurs propres réelles (±1). Elles sont aussi unitaires et vérifient X<sub>i</sub>² = identité."],
+[2,"Probabilités","Quelle est la probabilité de trouver S<sub>x</sub> = +ħ/2 pour un atome préparé dans |+z⟩ ?",["0","1/4","1/2","1"],2,"|⟨+x|+z⟩|² = |1/√2|² = 1/2 : la règle de Born donne deux faisceaux d’égale intensité."],
+[2,"Heisenberg","Pour un atome dans l’état |+z⟩ (ΔS<sub>z</sub> = 0), quelle est l’indétermination ΔS<sub>x</sub> ?",["0","ħ/4","ħ/2","ħ"],2,"Heisenberg : ΔA·ΔB ≥ ½|⟨[A,B]⟩|. Quand ΔS<sub>z</sub> = 0, l’incertitude sur S<sub>x</sub> est maximale, égale à ħ/2."],
+[2,"Cryptographie","Dans BB84, Eve intercepte chaque qubit et le mesure dans une base au hasard. Quel taux d’erreur (QBER) introduit-elle ?",["0 %","12,5 %","25 %","50 %"],2,"Eve se trompe de base une fois sur deux, et dans ce cas Bob se trompe une fois sur deux : QBER = ½ × ½ = 25 %."],
+[2,"Épistémologie","Un jet de cauris Ifá/Fa est présenté comme « mesure quantique à 8 qubits ». Quelle différence fondamentale relève la grille de Gentner ?",["Aucune : l’analogie est une preuve","Le devin révèle un destin préexistant ; la mesure quantique constitue le résultat","Le nombre d’issues (256) est trop petit","La mesure quantique est déterministe"],1,"L’analogie est un pont évocatif, jamais une preuve. Remesurer redonne 100 % le même état en quantique, contre 1/256 pour les cauris."],
+[2,"Opérateurs","Que vaut le commutateur de A et B, et que signifie [A,B] = 0 ?",["AB + BA ; grandeurs incompatibles","AB − BA ; grandeurs compatibles","AB − BA ; grandeurs incompatibles","AB·BA ; grandeurs compatibles"],1,"[A,B] = AB − BA. S’il est nul, on peut mesurer A et B dans n’importe quel ordre sans effacer l’information."],
+[2,"Probabilités","État |ψ⟩ = 0,6|+⟩ + 0,8i|−⟩. Quelle est la probabilité d’obtenir la valeur propre associée à |+⟩ ?",["0,36","0,60","0,64","0,80"],0,"Règle de Born : P(+) = |⟨+|ψ⟩|² = 0,6² = 0,36 (et P(−) = 0,64, la somme valant 1)."],
+[3,"Évolution","Laquelle de ces propriétés ne caractérise PAS l’évolution de Schrödinger entre deux mesures ?",["Déterministe","Réversible","Conserve la norme","Irréversible et discontinue"],3,"U(t) = e<sup>−iHt/ħ</sup> est unitaire : continue, réversible (U<sup>†</sup>(t) = U(−t)), norme conservée. L’irréversibilité appartient à la mesure."],
+[3,"Stationnaires","Un système est dans un état propre |ψ<sub>n</sub>⟩ de H. Comment évolue-t-il ?",["Il oscille entre tous les états propres","Seule sa phase globale tourne : e<sup>−iE<sub>n</sub>t/ħ</sup>","Il s’effondre sur |ψ<sub>0</sub>⟩","Sa norme décroît"],1,"C’est un état stationnaire : la phase globale n’a aucune conséquence observable, les probabilités ne changent pas."],
+[3,"Mesure","Une mesure de A donne la valeur propre a<sub>n</sub>. Quel est l’état juste après (postulat 5) ?",["L’état initial inchangé","P̂<sub>n</sub>|ψ⟩ / √P(a<sub>n</sub>) = |u<sub>n</sub>⟩","e<sup>−iHt/ħ</sup>|ψ⟩","Une moyenne des états propres"],1,"Réduction du paquet d’ondes : projection sur le sous-espace propre, puis renormalisation. Mise à jour instantanée de l’information, non unitaire."],
+[3,"Piège","« Entre deux mesures, l’évolution quantique est aléatoire. » Que penser de cette affirmation ?",["Vrai : la quantique est toujours aléatoire","Faux : l’évolution est déterministe, seul le résultat d’une mesure est aléatoire","Vrai pour les systèmes à plus de deux niveaux","Faux : elle est discontinue"],1,"Piège classique : Schrödinger est strictement déterministe ; le hasard n’intervient qu’à la mesure, via la règle de Born."],
+[3,"Rabi","À résonance (δ = 0), quelle durée d’impulsion fait basculer |0⟩ vers |1⟩ avec certitude ?",["t = π/(2Ω<sub>R</sub>)","t = π/Ω<sub>R</sub>","t = 2π/Ω<sub>R</sub>","t = πΩ<sub>R</sub>"],1,"P = sin²(Ω<sub>R</sub>t/2) = 1 ⇒ Ω<sub>R</sub>t = π : impulsion π (porte X/NOT). Avec 2π/Ω<sub>R</sub> on revient en |0⟩ ; π/(2Ω<sub>R</sub>) donne une superposition."],
+[3,"Portes","Une impulsion π/2 (t = π/(2Ω<sub>R</sub>)) appliquée à |0⟩ produit…",["|1⟩","(|0⟩ + |1⟩)/√2, porte de type Hadamard","|0⟩ avec une phase","Un mélange statistique"],1,"Le vecteur de Bloch passe du pôle Nord à l’équateur : superposition équilibrée. C’est un état pur, non un mélange."],
+[3,"Rabi","Hors résonance, avec δ = Ω<sub>R</sub>, quelle est la probabilité maximale de transition P<sub>0→1</sub> ?",["1","0,5","0,2","0"],1,"P<sub>max</sub> = Ω<sub>R</sub>²/Ω² avec Ω² = Ω<sub>R</sub>² + δ² = 2Ω<sub>R</sub>², donc P<sub>max</sub> = 1/2. Oscillations plus rapides mais incomplètes."],
+[3,"Zénon","Aux temps courts, la probabilité de survie d’un état sous évolution unitaire vaut…",["e<sup>−Γt</sup> (décroissance exponentielle)","1 − (Δt/τ<sub>Z</sub>)², avec τ<sub>Z</sub> = ħ/ΔH","1 − Δt/τ<sub>Z</sub>","0"],1,"Le terme d’ordre 1 disparaît : dP/dt = 0 en t = 0. Une exponentielle contredirait la dynamique unitaire aux temps ultra-courts, d’où l’effet Zénon."],
+[3,"Ramsey","Fontaine atomique : deux impulsions π/2 séparées par T = 1 s. Quelle est la largeur de frange Δν = 1/(2T) ?",["0,5 Hz","1 Hz","2 Hz","9,19 GHz"],0,"Δν = 1/(2T) = 0,5 Hz. Rapportée à ν<sub>0</sub> ≈ 9,19 GHz (Cs-133), cela donne environ 5 × 10<sup>−11</sup>."],
+[3,"Calcul quantique","Transmon avec T<sub>2</sub> ≈ 100 µs et porte X de 25 ns : combien de portes au maximum dans le budget de cohérence ?",["400","1 000","4 000","40 000"],2,"N<sub>max</sub> = T<sub>2</sub>/t<sub>π</sub> = 100 µs / 25 ns = 4 000 portes."],
+[3,"Piège","Comment la seconde du Système International est-elle définie ?",["Par la pulsation de Rabi du césium","Par 9 192 631 770 périodes de la transition hyperfine du Cs-133","Par la période de l’horloge au Th-229","Par la durée d’une impulsion π"],1,"Piège d’examen : la définition repose sur ν<sub>0</sub> = ΔE/h du césium-133, pas sur Ω<sub>R</sub> qui dépend de l’intensité du champ."],
+[3,"Ehrenfest","Théorème d’Ehrenfest : si [A,H] = 0 et A ne dépend pas explicitement du temps, que devient ⟨A⟩ ?",["Il oscille à la fréquence de Rabi","Il est conservé","Il décroît exponentiellement","Il devient nul"],1,"d⟨A⟩/dt = (1/iħ)⟨[A,H]⟩ + ⟨∂A/∂t⟩. Les deux termes sont nuls : ⟨A⟩ est une constante du mouvement."]
+];
+var SETS=[
+{k:"c1",t:"Chapitre 1",s:"États quantiques",f:function(q){return q[0]==1}},
+{k:"c2",t:"Chapitre 2",s:"Mesure & opérateurs",f:function(q){return q[0]==2}},
+{k:"c3",t:"Chapitre 3",s:"Dynamique quantique",f:function(q){return q[0]==3}},
+{k:"all",t:"Révision complète",s:"Chapitres 1, 2 et 3 mélangés",f:function(){return true}}
+];
+var $=function(s){return document.querySelector(s)};
+var cur,set,i,score,miss,stat;
+function store(k,v){try{if(v===undefined)return localStorage.getItem("q321_"+k);localStorage.setItem("q321_"+k,v)}catch(e){return null}}
+function shuf(a){a=a.slice();for(var j=a.length-1;j>0;j--){var r=Math.floor(Math.random()*(j+1)),t=a[j];a[j]=a[r];a[r]=t}return a}
+function show(id){["home","quiz","res"].forEach(function(s){$("#"+s).hidden=s!==id});window.scrollTo(0,0)}
+function home(){
+  var h="";
+  SETS.forEach(function(s){
+    var n=Q.filter(s.f).length,b=store(s.k);
+    h+='<button class="card" data-k="'+s.k+'"><b>'+s.t+'</b><span>'+s.s+'</span><em>'+n+' questions · '+(b!==null&&b!==undefined?'Meilleur score : '+b+' %':'Pas encore tenté')+'</em></button>';
+  });
+  $("#cards").innerHTML=h;show("home");
+}
+function start(k){
+  cur=SETS.filter(function(s){return s.k==k})[0];
+  set=shuf(Q.filter(cur.f)).map(function(q){return{ch:q[0],th:q[1],q:q[2],o:shuf(q[3].map(function(t,j){return{t:t,c:j==q[4]}})),e:q[5]}});
+  i=0;score=0;miss=[];stat={1:[0,0],2:[0,0],3:[0,0]};render();show("quiz");
+}
+function render(){
+  var q=set[i];
+  $("#pb").style.width=(i/set.length*100)+"%";
+  $("#cnt").textContent="Question "+(i+1)+" / "+set.length;
+  $("#th").textContent=q.th;
+  $("#qt").innerHTML=q.q;
+  $("#opts").innerHTML=q.o.map(function(o,j){return'<button class="opt" data-j="'+j+'"><span class="l">'+"ABCD"[j]+'</span><span>'+o.t+'</span></button>'}).join("");
+  $("#fb").innerHTML="";$("#next").hidden=true;
+}
+function answer(j){
+  var q=set[i],ok=q.o[j].c;
+  document.querySelectorAll(".opt").forEach(function(b,x){b.disabled=true;if(q.o[x].c)b.classList.add("ok");else if(x==j)b.classList.add("ko")});
+  stat[q.ch][1]++;
+  if(ok){score++;stat[q.ch][0]++}else miss.push({q:q,pick:q.o[j].t});
+  $("#fb").innerHTML='<div class="fb '+(ok?"ok":"ko")+'"><b>'+(ok?"Bonne réponse":"Réponse incorrecte")+'</b>'+q.e+'</div>';
+  var n=$("#next");n.textContent=i+1<set.length?"Question suivante":"Voir mon résultat";n.hidden=false;n.focus();
+}
+function result(){
+  var p=Math.round(score/set.length*100),b=store(cur.k);
+  if(b===null||b===undefined||p>+b)store(cur.k,p);
+  var lv=p>=90?["Maîtrise solide","Les notions clés sont acquises. Entretenez-les avec les exercices avancés."]:p>=70?["Bonne base","L’essentiel est là ; reprenez les points ci-dessous pour viser l’excellence."]:p>=50?["À consolider","Relisez les chapitres concernés puis retentez le quiz."]:["À reprendre","Reprenez le cours pas à pas, en commençant par les postulats."];
+  $("#rset").textContent=cur.t+" · "+cur.s;
+  $("#rs").innerHTML=score+'<small> / '+set.length+' ('+p+' %)</small>';
+  $("#rl").textContent=lv[0];$("#rm").textContent=lv[1];
+  $("#rb").innerHTML=[1,2,3].filter(function(c){return stat[c][1]}).map(function(c){var s=stat[c];return'<div class="row"><span>'+CH[c]+'</span><b>'+s[0]+' / '+s[1]+'</b><div class="bar"><i style="width:'+(s[0]/s[1]*100)+'%"></i></div></div>'}).join("");
+  $("#rmiss").innerHTML=miss.length?"<h2>À revoir</h2>"+miss.map(function(m){return'<div class="miss"><p><small>'+CH[m.q.ch]+' · '+m.q.th+'</small><br>'+m.q.q+'</p><p><small>Votre réponse : '+m.pick+'</small></p><p>'+m.q.e+'</p></div>'}).join(""):"<h2>Sans faute</h2>";
+  show("res");
+}
+$("#cards").addEventListener("click",function(e){var c=e.target.closest(".card");if(c)start(c.dataset.k)});
+$("#opts").addEventListener("click",function(e){var b=e.target.closest(".opt");if(b&&!b.disabled)answer(+b.dataset.j)});
+$("#next").addEventListener("click",function(){i++;i<set.length?render():result()});
+$("#again").addEventListener("click",function(){start(cur.k)});
+$("#home2").addEventListener("click",home);
+home();
+</script>
+</body>
+</html>
