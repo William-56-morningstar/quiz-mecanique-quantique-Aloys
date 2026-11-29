@@ -4,66 +4,82 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PHY321 · Quiz de mécanique quantique</title>
+<meta name="description" content="Quiz d’auto-évaluation de mécanique quantique (PHY321), avec correction détaillée.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-:root{--bg:#f6f4ef;--surf:#fff;--ink:#17202e;--mut:#5b6575;--line:#dcd8cd;--acc:#1f3a5f;--onacc:#fff;--acc2:#a3472f;--ok:#2d6a4f;--okbg:#e6f1ea;--bad:#a4332a;--badbg:#f6e6e3;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:"Source Serif 4",Georgia,"Times New Roman",serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111722;--surf:#1a2232;--ink:#e8ebf1;--mut:#9aa5b8;--line:#2b3548;--acc:#8fb4e8;--onacc:#0f1724;--acc2:#e09a7e;--ok:#6fcf9f;--okbg:#17302a;--bad:#f08a80;--badbg:#38201f;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#111722;--surf:#1a2232;--ink:#e8ebf1;--mut:#9aa5b8;--line:#2b3548;--acc:#8fb4e8;--onacc:#0f1724;--acc2:#e09a7e;--ok:#6fcf9f;--okbg:#17302a;--bad:#f08a80;--badbg:#38201f;color-scheme:dark}
+:root{--bg:#f2f4f8;--surf:#fff;--ink:#0f172a;--mut:#586277;--line:#d9deea;--acc:#3730a3;--acc2:#4f46e5;--onacc:#fff;--soft:#eceefb;--ok:#0f766e;--okbg:#e0f4f1;--bad:#b42318;--badbg:#fdeceb;--sans:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:Newsreader,Georgia,"Times New Roman",serif;--sh:0 1px 2px rgba(15,23,42,.06),0 8px 24px -12px rgba(15,23,42,.15)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--surf:#131a2e;--ink:#e7eaf6;--mut:#98a2bd;--line:#252e48;--acc:#a5b4fc;--acc2:#818cf8;--onacc:#0b1020;--soft:#1b2342;--ok:#5eead4;--okbg:#10302f;--bad:#fda29b;--badbg:#3a1c1e;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1020;--surf:#131a2e;--ink:#e7eaf6;--mut:#98a2bd;--line:#252e48;--acc:#a5b4fc;--acc2:#818cf8;--onacc:#0b1020;--soft:#1b2342;--ok:#5eead4;--okbg:#10302f;--bad:#fda29b;--badbg:#3a1c1e;--sh:none;color-scheme:dark}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);min-height:100vh;display:flex;flex-direction:column}
-.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 20px}
-header{border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:12px;height:64px}
-.mark{width:34px;height:34px;border-radius:8px;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font:600 15px var(--serif)}
-.brand{font-weight:600;letter-spacing:.01em}.brand small{display:block;font-weight:400;color:var(--mut);font-size:12px;line-height:1.2}
-main{flex:1;padding:40px 0 56px}
-h1,h2{font-family:var(--serif);font-weight:600;line-height:1.2;margin:0}
-h1{font-size:clamp(28px,6vw,40px);letter-spacing:-.01em}
-.lead{color:var(--mut);margin:14px 0 32px;max-width:56ch}
-.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2);font-weight:600;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,transform .15s}
-.card:hover{border-color:var(--acc);transform:translateY(-2px)}
-.card:focus-visible,.opt:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.card b{font:600 19px var(--serif)}.card span{color:var(--mut);font-size:14px}
-.card em{font-style:normal;font-size:12px;color:var(--mut);margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 20px}
+header{background:var(--surf);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--onacc);display:grid;place-items:center;font:600 18px var(--serif)}
+.brand{font-weight:700;flex:1;line-height:1.2;cursor:pointer}.brand small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.ic{all:unset;cursor:pointer;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--mut);border:1px solid var(--line)}
+.ic:hover{color:var(--ink)}
+.ic svg{width:18px;height:18px}
+main{flex:1;padding:36px 0 56px}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0}
+h1{font-size:clamp(32px,7vw,48px);letter-spacing:-.02em;max-width:16ch}
+.lead{color:var(--mut);margin:16px 0 28px;max-width:54ch}
+.hero{position:relative;background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:32px 26px;margin-bottom:22px;overflow:hidden;box-shadow:var(--sh)}
+.hero>*{position:relative}
+#fringe{position:absolute;right:0;top:0;height:100%;width:46%;color:var(--acc2);opacity:.9;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%)}
+.hero .lead{margin-bottom:0;max-width:40ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--sh);transition:border-color .15s}
+.card:hover{border-color:var(--acc2)}
+.card.full{grid-column:1/-1;background:var(--acc);border-color:var(--acc)}
+.card.full b,.card.full span,.card.full em{color:var(--onacc)}.card.full em{border-color:rgba(255,255,255,.25)}
+:root[data-theme="dark"] .card.full em{border-color:rgba(0,0,0,.2)}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.card b{font:600 21px var(--serif)}.card span{color:var(--mut);font-size:14px}
+.card em{font-style:normal;font-size:13px;color:var(--mut);margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
 .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
-.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin:10px 0 28px}
-.tag{color:var(--acc2);font-weight:600}
-.q{font:600 clamp(19px,4vw,23px)/1.4 var(--serif);margin-bottom:22px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));width:0;transition:width .35s}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mut);margin:12px 0 26px}
+.tag{color:var(--acc);font-weight:700;background:var(--soft);padding:2px 10px;border-radius:99px}
+.q{font:600 clamp(21px,4.4vw,26px)/1.35 var(--serif);margin-bottom:24px}
 .opts{display:grid;gap:10px}
-.opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:flex-start;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px 16px;transition:border-color .15s}
-.opt:hover:not([disabled]){border-color:var(--acc)}
-.opt .l{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--mut)}
-.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.ok .l{background:var(--ok);border-color:var(--ok);color:var(--surf)}
-.opt.ko{background:var(--badbg);border-color:var(--bad)}.opt.ko .l{background:var(--bad);border-color:var(--bad);color:var(--surf)}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:flex-start;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:15px 16px;box-shadow:var(--sh);transition:border-color .15s,background .15s}
+.opt:hover:not([disabled]){border-color:var(--acc2);background:var(--soft)}
+.opt .l{flex:none;width:28px;height:28px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--acc)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.ok .l{background:var(--ok);color:var(--surf)}
+.opt.ko{background:var(--badbg);border-color:var(--bad)}.opt.ko .l{background:var(--bad);color:var(--surf)}
 .opt[disabled]{cursor:default}
-.fb{margin-top:20px;padding:16px 18px;border-left:3px solid var(--acc);background:var(--surf);border-radius:0 10px 10px 0;font-size:15px}
-.fb b{display:block;margin-bottom:4px}.fb.ok b{color:var(--ok)}.fb.ko b{color:var(--bad)}
-.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-block;background:var(--acc);color:var(--onacc);font-weight:600;padding:12px 22px;border-radius:8px;margin-top:20px}
+.fb{margin-top:22px;padding:18px 20px;border-radius:12px;background:var(--surf);border:1px solid var(--line);border-left:4px solid var(--acc2);font-size:15px;animation:in .25s ease-out}
+.fb b{display:block;margin-bottom:4px}.fb.ok{border-left-color:var(--ok)}.fb.ok b{color:var(--ok)}.fb.ko{border-left-color:var(--bad)}.fb.ko b{color:var(--bad)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-block;background:var(--acc);color:var(--onacc);font-weight:700;padding:13px 24px;border-radius:10px;margin-top:22px}
+.btn:hover{filter:brightness(1.08)}
 .btn.alt{background:none;color:var(--ink);border:1px solid var(--line);margin-left:10px}
-.score{font:600 64px/1 var(--serif);margin:8px 0}.score small{font-size:22px;color:var(--mut)}
+.hint{font-size:12px;color:var(--mut);margin-top:14px}
+.score{font:600 72px/1 var(--serif);margin:6px 0 10px}.score small{font-size:24px;color:var(--mut)}
 .row{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;margin:14px 0;font-size:14px}.row .bar{grid-column:1/-1}
-.miss{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0;font-size:15px}
+.miss{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;font-size:15px}
 .miss p{margin:0 0 8px}.miss small{color:var(--mut)}
-h2{font-size:22px;margin:36px 0 6px}
+h2{font-size:24px;margin:38px 0 8px}
 footer{border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:var(--mut)}
 footer p{margin:0 0 4px}footer strong{color:var(--ink)}
 [hidden]{display:none!important}
+@media (max-width:520px){#fringe{opacity:.35;width:70%}.hero{padding:26px 20px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="mark">ψ</div><div class="brand">PHY321 · Quiz<small>Mécanique quantique</small></div></div></header>
+<header><div class="wrap"><div class="mark">ψ</div><div class="brand" id="logo">PHY321<small>Quiz de mécanique quantique</small></div>
+<button class="ic" id="theme" aria-label="Changer de thème"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></header>
 <main><div class="wrap">
 
 <section id="home">
-<div class="eyebrow">Auto-évaluation</div>
+<div class="hero"><svg id="fringe" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"></svg>
 <h1>Testez votre maîtrise de la mécanique quantique</h1>
-<p class="lead">Des questions issues du cours, avec correction détaillée après chaque réponse. Choisissez un chapitre ou lancez une révision complète.</p>
+<p class="lead">Des questions issues du cours, avec correction détaillée après chaque réponse. Choisissez un chapitre ou lancez la révision complète.</p></div>
 <div class="grid" id="cards"></div>
 </section>
 
@@ -74,16 +90,17 @@ footer p{margin:0 0 4px}footer strong{color:var(--ink)}
 <div class="opts" id="opts"></div>
 <div id="fb"></div>
 <button class="btn" id="next" hidden></button>
+<p class="hint">Astuce : touches A–D (ou 1–4) pour répondre, Entrée pour continuer.</p>
 </section>
 
 <section id="res" hidden>
-<div class="eyebrow" id="rset"></div>
+<div class="tag" id="rset" style="display:inline-block"></div>
 <div class="score" id="rs"></div>
-<h2 id="rl"></h2>
+<h2 id="rl" style="margin-top:0"></h2>
 <p class="lead" id="rm" style="margin-bottom:8px"></p>
 <div id="rb"></div>
 <div id="rmiss"></div>
-<button class="btn" id="again">Recommencer</button><button class="btn alt" id="home2">Accueil</button>
+<button class="btn" id="again">Recommencer</button><button class="btn alt" id="retry" hidden>Refaire les erreurs</button><button class="btn alt" id="home2">Accueil</button>
 </section>
 
 </div></main>
@@ -138,43 +155,52 @@ var SETS=[
 {k:"c1",t:"Chapitre 1",s:"États quantiques",f:function(q){return q[0]==1}},
 {k:"c2",t:"Chapitre 2",s:"Mesure & opérateurs",f:function(q){return q[0]==2}},
 {k:"c3",t:"Chapitre 3",s:"Dynamique quantique",f:function(q){return q[0]==3}},
-{k:"all",t:"Révision complète",s:"Chapitres 1, 2 et 3 mélangés",f:function(){return true}}
+{k:"all",t:"Révision complète",s:"Chapitres 1, 2 et 3 mélangés",f:function(){return true},full:1}
 ];
 var $=function(s){return document.querySelector(s)};
-var cur,set,i,score,miss,stat;
+var cur,set,i,score,miss,stat,done;
 function store(k,v){try{if(v===undefined)return localStorage.getItem("q321_"+k);localStorage.setItem("q321_"+k,v)}catch(e){return null}}
 function shuf(a){a=a.slice();for(var j=a.length-1;j>0;j--){var r=Math.floor(Math.random()*(j+1)),t=a[j];a[j]=a[r];a[r]=t}return a}
 function show(id){["home","quiz","res"].forEach(function(s){$("#"+s).hidden=s!==id});window.scrollTo(0,0)}
+function fringe(){
+  var s="",n=48,x,o;
+  for(var j=0;j<n;j++){x=j/n*300;o=Math.pow(Math.cos((j-n/2)*.42),2)*Math.exp(-Math.pow((j-n/2)/18,2));
+    s+='<rect x="'+x.toFixed(1)+'" y="0" width="5" height="200" fill="currentColor" opacity="'+(.05+o*.55).toFixed(2)+'"/>'}
+  $("#fringe").innerHTML=s;
+}
 function home(){
   var h="";
   SETS.forEach(function(s){
     var n=Q.filter(s.f).length,b=store(s.k);
-    h+='<button class="card" data-k="'+s.k+'"><b>'+s.t+'</b><span>'+s.s+'</span><em>'+n+' questions · '+(b!==null&&b!==undefined?'Meilleur score : '+b+' %':'Pas encore tenté')+'</em></button>';
+    h+='<button class="card'+(s.full?" full":"")+'" data-k="'+s.k+'"><b>'+s.t+'</b><span>'+s.s+'</span><em>'+n+' questions · '+(b!==null&&b!==undefined?'Meilleur score : '+b+' %':'Pas encore tenté')+'</em></button>';
   });
   $("#cards").innerHTML=h;show("home");
 }
-function start(k){
-  cur=SETS.filter(function(s){return s.k==k})[0];
-  set=shuf(Q.filter(cur.f)).map(function(q){return{ch:q[0],th:q[1],q:q[2],o:shuf(q[3].map(function(t,j){return{t:t,c:j==q[4]}})),e:q[5]}});
+function build(list){
+  set=shuf(list).map(function(q){return{ch:q[0],th:q[1],q:q[2],o:shuf(q[3].map(function(t,j){return{t:t,c:j==q[4]}})),e:q[5],raw:q}});
   i=0;score=0;miss=[];stat={1:[0,0],2:[0,0],3:[0,0]};render();show("quiz");
 }
+function start(k){cur=SETS.filter(function(s){return s.k==k})[0];build(Q.filter(cur.f))}
 function render(){
-  var q=set[i];
+  var q=set[i];done=false;
   $("#pb").style.width=(i/set.length*100)+"%";
-  $("#cnt").textContent="Question "+(i+1)+" / "+set.length;
+  $("#cnt").textContent="Question "+(i+1)+" sur "+set.length;
   $("#th").textContent=q.th;
   $("#qt").innerHTML=q.q;
   $("#opts").innerHTML=q.o.map(function(o,j){return'<button class="opt" data-j="'+j+'"><span class="l">'+"ABCD"[j]+'</span><span>'+o.t+'</span></button>'}).join("");
   $("#fb").innerHTML="";$("#next").hidden=true;
 }
 function answer(j){
+  if(done)return;done=true;
   var q=set[i],ok=q.o[j].c;
   document.querySelectorAll(".opt").forEach(function(b,x){b.disabled=true;if(q.o[x].c)b.classList.add("ok");else if(x==j)b.classList.add("ko")});
   stat[q.ch][1]++;
   if(ok){score++;stat[q.ch][0]++}else miss.push({q:q,pick:q.o[j].t});
   $("#fb").innerHTML='<div class="fb '+(ok?"ok":"ko")+'"><b>'+(ok?"Bonne réponse":"Réponse incorrecte")+'</b>'+q.e+'</div>';
-  var n=$("#next");n.textContent=i+1<set.length?"Question suivante":"Voir mon résultat";n.hidden=false;n.focus();
+  var n=$("#next");n.textContent=i+1<set.length?"Question suivante":"Voir mon résultat";n.hidden=false;
+  $("#pb").style.width=((i+1)/set.length*100)+"%";
 }
+function nextQ(){i++;i<set.length?render():result()}
 function result(){
   var p=Math.round(score/set.length*100),b=store(cur.k);
   if(b===null||b===undefined||p>+b)store(cur.k,p);
@@ -184,14 +210,29 @@ function result(){
   $("#rl").textContent=lv[0];$("#rm").textContent=lv[1];
   $("#rb").innerHTML=[1,2,3].filter(function(c){return stat[c][1]}).map(function(c){var s=stat[c];return'<div class="row"><span>'+CH[c]+'</span><b>'+s[0]+' / '+s[1]+'</b><div class="bar"><i style="width:'+(s[0]/s[1]*100)+'%"></i></div></div>'}).join("");
   $("#rmiss").innerHTML=miss.length?"<h2>À revoir</h2>"+miss.map(function(m){return'<div class="miss"><p><small>'+CH[m.q.ch]+' · '+m.q.th+'</small><br>'+m.q.q+'</p><p><small>Votre réponse : '+m.pick+'</small></p><p>'+m.q.e+'</p></div>'}).join(""):"<h2>Sans faute</h2>";
+  $("#retry").hidden=!miss.length;
   show("res");
 }
+function theme(){
+  var r=document.documentElement,d=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+  r.dataset.theme=d?"light":"dark";store("theme",r.dataset.theme);
+}
+var t0=store("theme");if(t0)document.documentElement.dataset.theme=t0;
 $("#cards").addEventListener("click",function(e){var c=e.target.closest(".card");if(c)start(c.dataset.k)});
 $("#opts").addEventListener("click",function(e){var b=e.target.closest(".opt");if(b&&!b.disabled)answer(+b.dataset.j)});
-$("#next").addEventListener("click",function(){i++;i<set.length?render():result()});
+$("#next").addEventListener("click",nextQ);
 $("#again").addEventListener("click",function(){start(cur.k)});
+$("#retry").addEventListener("click",function(){build(miss.map(function(m){return m.q.raw}))});
 $("#home2").addEventListener("click",home);
-home();
+$("#logo").addEventListener("click",home);
+$("#theme").addEventListener("click",theme);
+document.addEventListener("keydown",function(e){
+  if($("#quiz").hidden||e.ctrlKey||e.metaKey||e.altKey)return;
+  var k=e.key.toLowerCase(),j="abcd".indexOf(k);if(j<0&&"1234".indexOf(k)>=0)j="1234".indexOf(k);
+  if(j>=0&&j<set[i].o.length&&!done){answer(j)}
+  else if(k=="enter"&&done){e.preventDefault();nextQ()}
+});
+fringe();home();
 </script>
 </body>
 </html>
