@@ -1,4 +1,5 @@
-hello guys Moi, c'est Aloys William.
+hello guys🫠
+Moi, c'est Aloys William.
 J'ai créé ce quiz pour réviser le cours de mécanique quantique (PHY321), et je me suis dit que d'autres pourraient en avoir besoin aussi.
 Ce que tu y trouves
 38 questions réparties sur les trois premiers chapitres du cours :
