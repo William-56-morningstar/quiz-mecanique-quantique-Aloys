@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PHY321 · Quiz de mécanique quantique</title>
 <meta name="description" content="Quiz d’auto-évaluation de mécanique quantique (PHY321), avec correction détaillée.">
+<meta name="theme-color" content="#3730a3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -66,6 +70,30 @@ h1{font-size:clamp(32px,7vw,48px);letter-spacing:-.02em;max-width:16ch}
 h2{font-size:24px;margin:38px 0 8px}
 footer{border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:var(--mut)}
 footer p{margin:0 0 4px}footer strong{color:var(--ink)}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:50}
+.prof{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--sh)}
+.pl{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.pl>div{flex:1;min-width:150px}.pl b{display:block;font:600 19px var(--serif)}.pl small{color:var(--mut);font-size:13px}
+.pi{font-size:26px;width:46px;height:46px;border-radius:12px;background:var(--soft);display:grid;place-items:center}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;font-size:12px;font-weight:700;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.bds{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bg{font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;background:var(--soft);color:var(--acc)}.bg.off{opacity:.4;filter:grayscale(1)}
+#sk{color:var(--acc2);margin-left:8px}
+#tw{margin:-12px 0 22px}.tbar{height:5px}.tbar i{background:var(--ok);transition:none}.tbar.low i{background:var(--bad)}
+.tl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:6px}
+.pt{display:block;color:var(--mut);font-size:13px;margin-bottom:6px}
+.sig{display:flex;gap:14px;align-items:center;margin:22px 0;padding:16px 18px;border:1px dashed var(--acc2);border-radius:14px;background:var(--soft)}
+.seal{flex:none;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--onacc);display:grid;place-items:center;font:600 24px var(--serif);transform:rotate(-8deg)}
+.sig b{display:block;font:600 19px var(--serif)}.sig small{color:var(--mut);font-size:13px}
+:root{--c1:#4338ca;--c2:#0f766e;--c3:#b45309;--c4:#be185d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c1:#a5b4fc;--c2:#5eead4;--c3:#fbbf24;--c4:#f9a8d4}}
+:root[data-theme="dark"]{--c1:#a5b4fc;--c2:#5eead4;--c3:#fbbf24;--c4:#f9a8d4}
+.card.cc{border-top:4px solid var(--cc)}.card.cc b{color:var(--cc)}
+.card.exam{background:var(--surf);border:2px solid var(--acc2)}.card.exam b{color:var(--ink)}.card.exam span,.card.exam em{color:var(--mut)}.card.exam em{border-color:var(--line)}
+:root[data-theme="dark"] .card.exam em{border-color:var(--line)}
+#quiz .bar:not(.tbar)>i{background:var(--cc,var(--acc2))}#quiz .tag{color:var(--cc,var(--acc))}
+.opt.sel{border-color:var(--acc2);background:var(--soft)}
+.fig{margin:16px 0 2px;color:var(--mut);text-align:center}.fig svg{width:min(100%,340px);height:auto}.fig small{display:block;font-size:12px;margin-top:4px}
 [hidden]{display:none!important}
 @media (max-width:520px){#fringe{opacity:.35;width:70%}.hero{padding:26px 20px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -80,12 +108,14 @@ footer p{margin:0 0 4px}footer strong{color:var(--ink)}
 <div class="hero"><svg id="fringe" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"></svg>
 <h1>Testez votre maîtrise de la mécanique quantique</h1>
 <p class="lead">Des questions issues du cours, avec correction détaillée après chaque réponse. Choisissez un chapitre ou lancez la révision complète.</p></div>
+<div class="prof" id="prof"></div>
 <div class="grid" id="cards"></div>
 </section>
 
 <section id="quiz" hidden>
 <div class="bar"><i id="pb"></i></div>
-<div class="meta"><span id="cnt"></span><span class="tag" id="th"></span></div>
+<div class="meta"><span><span id="cnt"></span><b id="sk"></b></span><span class="tag" id="th"></span></div>
+<div id="tw"><div class="bar tbar"><i id="tb"></i></div><div class="tl"><span id="dif"></span><span id="tt"></span></div></div>
 <div class="q" id="qt"></div>
 <div class="opts" id="opts"></div>
 <div id="fb"></div>
@@ -98,6 +128,8 @@ footer p{margin:0 0 4px}footer strong{color:var(--ink)}
 <div class="score" id="rs"></div>
 <h2 id="rl" style="margin-top:0"></h2>
 <p class="lead" id="rm" style="margin-bottom:8px"></p>
+<div id="rx"></div><div id="rbd"></div>
+<div class="sig"><span class="seal">ψ</span><div><b>Aloys vous remercie</b><small>Merci d’avoir joué. Continuez à explorer le monde quantique.</small></div></div>
 <div id="rb"></div>
 <div id="rmiss"></div>
 <button class="btn" id="again">Recommencer</button><button class="btn alt" id="retry" hidden>Refaire les erreurs</button><button class="btn alt" id="home2">Accueil</button>
@@ -108,6 +140,7 @@ footer p{margin:0 0 4px}footer strong{color:var(--ink)}
 <p><strong>© 2026 Aloys William.</strong> Tous droits réservés.</p>
 <p>Contenu pédagogique adapté du cours PHY321, Département de Physique, Université de Yaoundé I (S.G. Nana Engo, J.-P. Tchapet Njafa, C. Tchodimou).</p>
 </div></footer>
+<canvas id="cf"></canvas>
 
 <script>
 var CH={1:"Ch. 1 · États quantiques",2:"Ch. 2 · Mesure & opérateurs",3:"Ch. 3 · Dynamique quantique",4:"Ch. 4 · Multi-qubits & intrication"};
@@ -185,78 +218,143 @@ var Q=[
 [4,"Épistémologie","Gémellité spirituelle et intrication quantique : quelle distinction est essentielle ?",["L’intrication est une corrélation statistique vérifiable ; le lien spirituel relève de la croyance","Il n’y en a aucune","Le lien spirituel viole les inégalités de Bell","L’intrication est une simple croyance"],0,"L’analogie est un pont évocatif, pas une preuve. La démarche scientifique exige des tests vérifiables comme les inégalités de Bell."]
 ];
 var SETS=[
-{k:"c1",t:"Chapitre 1",s:"États quantiques",f:function(q){return q[0]==1}},
-{k:"c2",t:"Chapitre 2",s:"Mesure & opérateurs",f:function(q){return q[0]==2}},
-{k:"c3",t:"Chapitre 3",s:"Dynamique quantique",f:function(q){return q[0]==3}},
-{k:"c4",t:"Chapitre 4",s:"Multi-qubits & intrication",f:function(q){return q[0]==4}},
-{k:"all",t:"Révision complète",s:"Chapitres 1 à 4 mélangés",f:function(){return true},full:1}
+{k:"c1",ch:1,t:"Chapitre 1",s:"États quantiques",f:function(q){return q[0]==1}},
+{k:"c2",ch:2,t:"Chapitre 2",s:"Mesure & opérateurs",f:function(q){return q[0]==2}},
+{k:"c3",ch:3,t:"Chapitre 3",s:"Dynamique quantique",f:function(q){return q[0]==3}},
+{k:"c4",ch:4,t:"Chapitre 4",s:"Multi-qubits & intrication",f:function(q){return q[0]==4}},
+{k:"all",t:"Révision complète",s:"Chapitres 1 à 4 mélangés",f:function(){return true},full:1},
+{k:"exam",t:"Mode examen",s:"Teste ton niveau à chaud 😅 chrono obligatoire, la correction est à la fin",f:function(){return true},exam:1,full:1}
 ];
 var $=function(s){return document.querySelector(s)};
-var cur,set,i,score,miss,stat,done;
+var cur,set,i,score,miss,stat,done,sub,streak,best,pts,fastN,tmr,t0,tl,ex,ct,inst;
+var LV=[[0,"Débutant","🌱"],[150,"Initié","⚛️"],[400,"Chercheur","🔬"],[800,"Quantonaute","🚀"],[1500,"Maître de l’intrication","🔮"]];
+var BD=[
+{k:"first",i:"✨",t:"Première mesure",d:"Terminer un quiz"},
+{k:"s5",i:"🔥",t:"Série de 5",d:"5 bonnes réponses d’affilée"},
+{k:"s10",i:"⚡",t:"Série de 10",d:"10 bonnes réponses d’affilée"},
+{k:"fast",i:"⏱️",t:"Éclair",d:"5 bonnes réponses avec plus de la moitié du temps restant (chrono activé)"},
+{k:"perf",i:"🎯",t:"Sans faute",d:"100 % à un quiz"},
+{k:"all",i:"🧭",t:"Explorateur",d:"Terminer les 4 chapitres"},
+{k:"sig",i:"ψ",t:"Signé Aloys",d:"Obtenir 90 % ou plus"},
+{k:"exam",i:"🎓",t:"Examen réussi",d:"70 % ou plus en mode examen"}
+];
+var TM=[0,20,35,50],DL=["","Facile","Moyen","Difficile"],chrono=store("chrono")!=="0";
 function store(k,v){try{if(v===undefined)return localStorage.getItem("q321_"+k);localStorage.setItem("q321_"+k,v)}catch(e){return null}}
 function shuf(a){a=a.slice();for(var j=a.length-1;j>0;j--){var r=Math.floor(Math.random()*(j+1)),t=a[j];a[j]=a[r];a[r]=t}return a}
-function show(id){["home","quiz","res"].forEach(function(s){$("#"+s).hidden=s!==id});window.scrollTo(0,0)}
+function lvl(x){var l=0;LV.forEach(function(v,k){if(x>=v[0])l=k});return l}
+function dif(r){if(r[6])return r[6];var n=r[2].length+r[3].join("").length/2+(/\d.*[=×]|Tr\(|entropie|Bloch/i.test(r[2])?40:0);return n<120?1:n<155?2:3}
+var FG={
+mz:['<svg viewBox="0 0 320 150" role="img" aria-label="Interféromètre de Mach-Zehnder"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 120H70V50H290M70 120H230V50V14" style="stroke:var(--acc2);stroke-width:2"/><path d="M62 58L78 42M222 128L238 112" stroke-width="4"/><path d="M60 130L80 110M220 60L240 40" stroke-width="4" style="stroke:var(--ink)"/><circle cx="290" cy="50" r="8"/><circle cx="230" cy="14" r="8"/></g><g style="font:11px var(--sans)" fill="currentColor"><text x="10" y="112">photon</text><text x="86" y="136">BS₁</text><text x="244" y="40">BS₂</text><text x="150" y="44" text-anchor="middle">voie haute</text><text x="150" y="138" text-anchor="middle">voie basse</text><text x="246" y="18">D₂</text><text x="302" y="54">D₁</text></g></svg>','Mach-Zehnder : deux lames séparatrices (BS) et deux miroirs. Les deux voies se recombinent en BS₂.'],
+bl:['<svg viewBox="0 0 300 180" role="img" aria-label="Sphère de Bloch"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="130" cy="90" r="62"/><ellipse cx="130" cy="90" rx="62" ry="18" stroke-dasharray="3 3"/><path d="M130 24V156" stroke-dasharray="2 3"/><path d="M130 90L179 52" style="stroke:var(--acc2);stroke-width:2.5"/></g><circle cx="179" cy="52" r="4" style="fill:var(--acc2)"/><g style="font:11px var(--sans)" fill="currentColor"><text x="130" y="16" text-anchor="middle">|0⟩ pôle Nord</text><text x="130" y="176" text-anchor="middle">|1⟩ pôle Sud</text><text x="196" y="96">équateur : 50/50</text><text x="188" y="48">état pur</text></g></svg>','Sphère de Bloch : états purs sur la surface, mélanges à l’intérieur, I/2 au centre.'],
+cx:['<svg viewBox="0 0 320 110" role="img" aria-label="Circuit H puis CNOT"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M34 35H268M34 80H268"/><rect x="66" y="21" width="28" height="28" rx="4" style="fill:var(--surf)"/><path d="M160 35V90"/><circle cx="160" cy="80" r="10" style="fill:var(--surf)"/><path d="M150 80H170"/></g><circle cx="160" cy="35" r="4" style="fill:var(--acc2)"/><g style="font:11px var(--sans)" fill="currentColor"><text x="4" y="39">|0⟩</text><text x="4" y="84">|0⟩</text><text x="80" y="40" text-anchor="middle" style="font:600 13px var(--sans)">H</text><text x="274" y="62">|B₀₀⟩</text></g></svg>','Circuit « usine à états de Bell » : Hadamard puis CNOT (contrôle en haut, cible en bas).'],
+sg:['<svg viewBox="0 0 300 130" role="img" aria-label="Appareil de Stern-Gerlach"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 65H120"/><rect x="120" y="16" width="52" height="38" rx="3"/><rect x="120" y="76" width="52" height="38" rx="3"/><path d="M172 65L262 30M172 65L262 100" style="stroke:var(--acc2);stroke-width:2"/><path d="M270 8V122" stroke-width="3"/></g><circle cx="270" cy="30" r="4" style="fill:var(--acc2)"/><circle cx="270" cy="100" r="4" style="fill:var(--acc2)"/><g style="font:11px var(--sans)" fill="currentColor"><text x="146" y="39" text-anchor="middle">N</text><text x="146" y="99" text-anchor="middle">S</text><text x="10" y="58">atomes</text><text x="262" y="24" text-anchor="end">+ħ/2</text><text x="262" y="116" text-anchor="end">−ħ/2</text></g></svg>','Stern-Gerlach : le faisceau se sépare en deux taches nettes, S<sub>z</sub> = ±ħ/2.']
+};
+function fig(q){var t=q.th;return /Mach|espion|MZ/.test(t)?"mz":/Bloch|Portes/.test(t)?"bl":t=="Circuit"?"cx":/Stern/.test(t)?"sg":""}
+function fg(q){var k=fig(q);return k?'<div class="fig">'+FG[k][0]+'<small>'+FG[k][1]+'</small></div>':""}
+function show(id){if(id!="quiz")clearInterval(tmr);["home","quiz","res"].forEach(function(s){$("#"+s).hidden=s!==id});window.scrollTo(0,0)}
 function fringe(){
   var s="",n=48,x,o;
   for(var j=0;j<n;j++){x=j/n*300;o=Math.pow(Math.cos((j-n/2)*.42),2)*Math.exp(-Math.pow((j-n/2)/18,2));
     s+='<rect x="'+x.toFixed(1)+'" y="0" width="5" height="200" fill="currentColor" opacity="'+(.05+o*.55).toFixed(2)+'"/>'}
   $("#fringe").innerHTML=s;
 }
+function boom(n){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var c=$("#cf"),x=c.getContext("2d"),P=[],K=["#4f46e5","#14b8a6","#f59e0b","#ef4444","#a78bfa","#22c55e"],f=0;
+  c.width=innerWidth;c.height=innerHeight;
+  for(var k=0;k<n;k++)P.push({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:Math.random()*-12-3,s:5+Math.random()*6,r:Math.random()*6,v:(Math.random()-.5)*.4,c:K[k%6]});
+  (function a(){x.clearRect(0,0,c.width,c.height);
+    P.forEach(function(p){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=p.v;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
+    if(++f<150)requestAnimationFrame(a);else x.clearRect(0,0,c.width,c.height)})();
+}
+function chip(b,off){return'<span class="bg'+(off?' off':'')+'" title="'+b.d+'">'+b.i+' '+b.t+'</span>'}
+function prof(){
+  var x=+store("xp")||0,l=lvl(x),n=LV[l+1],h=(store("bd")||"").split(",");
+  $("#prof").innerHTML='<div class="pl"><span class="pi">'+LV[l][2]+'</span><div><b>'+LV[l][1]+'</b><small>'+x+' pts'+(n?' · encore '+(n[0]-x)+' avant « '+n[1]+' »':' · niveau maximum')+'</small></div><button class="chip" id="chr">⏱️ Chrono '+(chrono?'activé':'désactivé')+'</button>'+(inst?'<button class="chip" id="ins">📲 Installer</button>':'')+'</div><div class="bar"><i style="width:'+(n?(x-LV[l][0])/(n[0]-LV[l][0])*100:100)+'%"></i></div><div class="bds">'+BD.map(function(b){return chip(b,h.indexOf(b.k)<0)}).join("")+'</div>';
+}
 function home(){
   var h="";
   SETS.forEach(function(s){
-    var n=Q.filter(s.f).length,b=store(s.k);
-    h+='<button class="card'+(s.full?" full":"")+'" data-k="'+s.k+'"><b>'+s.t+'</b><span>'+s.s+'</span><em>'+n+' questions · '+(b!==null&&b!==undefined?'Meilleur score : '+b+' %':'Pas encore tenté')+'</em></button>';
+    var n=s.exam?20:Q.filter(s.f).length,b=store(s.k);
+    h+='<button class="card'+(s.full?" full":"")+(s.exam?" exam":"")+(s.ch?" cc":"")+'" data-k="'+s.k+'"'+(s.ch?' style="--cc:var(--c'+s.ch+')"':'')+'><b>'+s.t+'</b><span>'+s.s+'</span><em>'+n+' questions · '+(b!==null&&b!==undefined?'Meilleur score : '+b+' %':'Pas encore tenté')+'</em></button>';
   });
-  $("#cards").innerHTML=h;show("home");
+  $("#cards").innerHTML=h;prof();show("home");
 }
-function build(list){
-  set=shuf(list).map(function(q){return{ch:q[0],th:q[1],q:q[2],o:shuf(q[3].map(function(t,j){return{t:t,c:j==q[4]}})),e:q[5],raw:q}});
-  i=0;score=0;miss=[];stat={1:[0,0],2:[0,0],3:[0,0],4:[0,0]};render();show("quiz");
+function build(list,s,x){
+  sub=!!s;ex=!!x;ct=ex||chrono;
+  set=shuf(list).map(function(q){return{ch:q[0],th:q[1],q:q[2],o:shuf(q[3].map(function(t,j){return{t:t,c:j==q[4]}})),e:q[5],d:dif(q),raw:q}});
+  i=0;score=0;pts=0;streak=0;best=0;fastN=0;miss=[];stat={1:[0,0],2:[0,0],3:[0,0],4:[0,0]};show("quiz");render();
 }
-function start(k){cur=SETS.filter(function(s){return s.k==k})[0];build(Q.filter(cur.f))}
+function start(k){cur=SETS.filter(function(s){return s.k==k})[0];build(cur.exam?[1,2,3,4].reduce(function(a,c){return a.concat(shuf(Q.filter(function(q){return q[0]==c})).slice(0,5))},[]):Q.filter(cur.f),false,cur.exam)}
+function tick(){
+  var r=Math.max(0,tl-(Date.now()-t0)/1000);
+  $("#tb").style.width=(r/tl*100)+"%";$("#tb").parentNode.classList.toggle("low",r/tl<.25);
+  $("#tt").textContent=Math.ceil(r)+" s";
+  if(r<=0)answer(-1);
+}
 function render(){
-  var q=set[i];done=false;
+  var q=set[i];done=false;clearInterval(tmr);
   $("#pb").style.width=(i/set.length*100)+"%";
-  $("#cnt").textContent="Question "+(i+1)+" sur "+set.length;
+  $("#quiz").style.setProperty("--cc","var(--c"+q.ch+")");
+  $("#cnt").textContent=(ex?"Examen · ":"")+"Question "+(i+1)+" sur "+set.length;
+  $("#sk").textContent=!ex&&streak>1?"🔥 "+streak:"";
   $("#th").textContent=q.th;
   $("#qt").innerHTML=q.q;
   $("#opts").innerHTML=q.o.map(function(o,j){return'<button class="opt" data-j="'+j+'"><span class="l">'+"ABCD"[j]+'</span><span>'+o.t+'</span></button>'}).join("");
   $("#fb").innerHTML="";$("#next").hidden=true;
+  $("#tw").hidden=!ct;
+  $("#dif").textContent=DL[q.d]+(ct?" · "+TM[q.d]+" s":"");
+  if(ct){tl=TM[q.d];t0=Date.now();tmr=setInterval(tick,200);tick()}
 }
 function answer(j){
-  if(done)return;done=true;
-  var q=set[i],ok=q.o[j].c;
-  document.querySelectorAll(".opt").forEach(function(b,x){b.disabled=true;if(q.o[x].c)b.classList.add("ok");else if(x==j)b.classList.add("ko")});
+  if(done)return;done=true;clearInterval(tmr);
+  var q=set[i],ok=j>=0&&q.o[j].c,rem=ct?Math.max(0,1-(Date.now()-t0)/1000/tl):0,x="",g;
+  document.querySelectorAll(".opt").forEach(function(b,k){b.disabled=true;if(ex){if(k==j)b.classList.add("sel")}else if(q.o[k].c)b.classList.add("ok");else if(k==j)b.classList.add("ko")});
   stat[q.ch][1]++;
-  if(ok){score++;stat[q.ch][0]++}else miss.push({q:q,pick:q.o[j].t});
-  $("#fb").innerHTML='<div class="fb '+(ok?"ok":"ko")+'"><b>'+(ok?"Bonne réponse":"Réponse incorrecte")+'</b>'+q.e+'</div>';
+  if(ok){
+    score++;stat[q.ch][0]++;streak++;if(streak>best)best=streak;
+    g=[0,10,15,20][q.d]+Math.round(rem*5);pts+=g;if(ct&&rem>.5)fastN++;
+    if(!ex)x='<span class="pt">+'+g+' pts'+(streak>1?' · série 🔥 '+streak:'')+((streak==5||streak==10)?' · bravo !':'')+'</span>';
+    if(!ex&&(streak==5||streak==10))boom(70);
+  }else{streak=0;miss.push({q:q,pick:j<0?"Temps écoulé":q.o[j].t})}
+  $("#sk").textContent=!ex&&streak>1?"🔥 "+streak:"";
+  $("#fb").innerHTML=ex?(j<0?'<div class="fb"><b>Temps écoulé</b>Réponse enregistrée comme fausse.</div>':''):'<div class="fb '+(ok?"ok":"ko")+'"><b>'+(ok?"Bonne réponse":j<0?"Temps écoulé":"Réponse incorrecte")+'</b>'+x+q.e+fg(q)+'</div>';
   var n=$("#next");n.textContent=i+1<set.length?"Question suivante":"Voir mon résultat";n.hidden=false;
   $("#pb").style.width=((i+1)/set.length*100)+"%";
 }
 function nextQ(){i++;i<set.length?render():result()}
 function result(){
-  var p=Math.round(score/set.length*100),b=store(cur.k);
-  if(b===null||b===undefined||p>+b)store(cur.k,p);
-  var lv=p>=90?["Maîtrise solide","Les notions clés sont acquises. Entretenez-les avec les exercices avancés."]:p>=70?["Bonne base","L’essentiel est là ; reprenez les points ci-dessous pour viser l’excellence."]:p>=50?["À consolider","Relisez les chapitres concernés puis retentez le quiz."]:["À reprendre","Reprenez le cours pas à pas, en commençant par les postulats."];
-  $("#rset").textContent=cur.t+" · "+cur.s;
+  var p=Math.round(score/set.length*100),x0=+store("xp")||0,x1=x0+pts,l0=lvl(x0),l1=lvl(x1),have=(store("bd")||"").split(",").filter(Boolean),nw=[];
+  store("xp",x1);
+  function g(k,c){if(c&&have.indexOf(k)<0){have.push(k);nw.push(k)}}
+  if(!sub){var b=store(cur.k);if(b===null||b===undefined||p>+b)store(cur.k,p)}
+  g("first",!sub);g("exam",ex&&p>=70);g("perf",!sub&&p==100);g("sig",!sub&&p>=90);g("s5",best>=5);g("s10",best>=10);g("fast",fastN>=5);
+  g("all",["c1","c2","c3","c4"].every(function(k){var v=store(k);return v!==null&&v!==undefined}));
+  store("bd",have.join(","));
+  var lv=p>=90?["Bravo, tu gères !","Les notions clés sont acquises. Continue avec les exercices avancés 💪"]:p>=70?["Bien joué !","L’essentiel est là. Reprends les points ci-dessous et ce sera encore mieux la prochaine fois."]:p>=50?["C’est bien bao 😅","La prochaine fois tu feras mieux. Relis les chapitres concernés puis retente le quiz."]:["Courage, on ne lâche pas !","Reprends le cours tranquillement, en commençant par les postulats, puis retente."];
+  var nx=LV[l1+1];
+  $("#rset").textContent=(cur.exam?"Mode examen":cur.t+" · "+cur.s)+(sub?" · erreurs":"");
   $("#rs").innerHTML=score+'<small> / '+set.length+' ('+p+' %)</small>';
   $("#rl").textContent=lv[0];$("#rm").textContent=lv[1];
-  $("#rb").innerHTML=[1,2,3,4].filter(function(c){return stat[c][1]}).map(function(c){var s=stat[c];return'<div class="row"><span>'+CH[c]+'</span><b>'+s[0]+' / '+s[1]+'</b><div class="bar"><i style="width:'+(s[0]/s[1]*100)+'%"></i></div></div>'}).join("");
-  $("#rmiss").innerHTML=miss.length?"<h2>À revoir</h2>"+miss.map(function(m){return'<div class="miss"><p><small>'+CH[m.q.ch]+' · '+m.q.th+'</small><br>'+m.q.q+'</p><p><small>Votre réponse : '+m.pick+'</small></p><p>'+m.q.e+'</p></div>'}).join(""):"<h2>Sans faute</h2>";
+  $("#rx").innerHTML='<div class="pl"><span class="pi">'+LV[l1][2]+'</span><div><b>'+LV[l1][1]+(l1>l0?' · niveau supérieur !':'')+'</b><small>+'+pts+' pts · série max 🔥 '+best+' · total '+x1+' pts'+(nx?' · encore '+(nx[0]-x1)+' avant « '+nx[1]+' »':'')+'</small></div></div><div class="bar"><i style="width:'+(nx?(x1-LV[l1][0])/(nx[0]-LV[l1][0])*100:100)+'%"></i></div>';
+  $("#rbd").innerHTML=nw.length?'<h2>Nouveaux badges</h2><div class="bds">'+nw.map(function(k){return chip(BD.filter(function(b){return b.k==k})[0])}).join("")+'</div>':"";
+  $("#rb").innerHTML=[1,2,3,4].filter(function(c){return stat[c][1]}).map(function(c){var s=stat[c];return'<div class="row"><span>'+CH[c]+'</span><b>'+s[0]+' / '+s[1]+'</b><div class="bar"><i style="width:'+(s[0]/s[1]*100)+'%;background:var(--c'+c+')"></i></div></div>'}).join("");
+  $("#rmiss").innerHTML=miss.length?"<h2>À revoir</h2>"+miss.map(function(m){return'<div class="miss"><p><small>'+CH[m.q.ch]+' · '+m.q.th+'</small><br>'+m.q.q+'</p><p><small>Votre réponse : '+m.pick+'</small></p><p>'+m.q.e+'</p>'+fg(m.q)+'</div>'}).join(""):"<h2>Sans faute</h2>";
   $("#retry").hidden=!miss.length;
   show("res");
+  if(p>=90||l1>l0)boom(150);
 }
 function theme(){
   var r=document.documentElement,d=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;
   r.dataset.theme=d?"light":"dark";store("theme",r.dataset.theme);
 }
-var t0=store("theme");if(t0)document.documentElement.dataset.theme=t0;
+var t1=store("theme");if(t1)document.documentElement.dataset.theme=t1;
 $("#cards").addEventListener("click",function(e){var c=e.target.closest(".card");if(c)start(c.dataset.k)});
+$("#prof").addEventListener("click",function(e){if(e.target.closest("#chr")){chrono=!chrono;store("chrono",chrono?"1":"0");prof()}else if(e.target.closest("#ins")&&inst){inst.prompt();inst=null;prof()}});
 $("#opts").addEventListener("click",function(e){var b=e.target.closest(".opt");if(b&&!b.disabled)answer(+b.dataset.j)});
 $("#next").addEventListener("click",nextQ);
 $("#again").addEventListener("click",function(){start(cur.k)});
-$("#retry").addEventListener("click",function(){build(miss.map(function(m){return m.q.raw}))});
+$("#retry").addEventListener("click",function(){build(miss.map(function(m){return m.q.raw}),true)});
 $("#home2").addEventListener("click",home);
 $("#logo").addEventListener("click",home);
 $("#theme").addEventListener("click",theme);
@@ -266,6 +364,8 @@ document.addEventListener("keydown",function(e){
   if(j>=0&&j<set[i].o.length&&!done){answer(j)}
   else if(k=="enter"&&done){e.preventDefault();nextQ()}
 });
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();inst=e;prof()});
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 fringe();home();
 </script>
 <script data-goatcounter="https://aloys.goatcounter.com/count"
